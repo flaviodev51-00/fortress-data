@@ -56,6 +56,8 @@ FORTRESS DATA
     ├── Docker
     ├── Repositories
     └── Observability
+```
+
 ## Data Engineering Pipeline
 
 The initial implemented pipeline processes the PSC-EB dataset.
