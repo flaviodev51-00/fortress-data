@@ -1,4 +1,3 @@
-
 import csv
 import json
 
@@ -95,14 +94,10 @@ def test_reconciliation_passes_all_checks(tmp_path, monkeypatch):
     assert result["personnel_total"] == 30
 
 
-def test_reconciliation_detects_financial_mismatch(
-    tmp_path, monkeypatch
-):
+def test_reconciliation_detects_financial_mismatch(tmp_path, monkeypatch):
     prepare_datasets(tmp_path, monkeypatch)
 
-    summary_path = (
-        tmp_path / "gold" / "gold_summary.json"
-    )
+    summary_path = tmp_path / "gold" / "gold_summary.json"
 
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     summary["financial_total"] = "9999.00"
@@ -118,14 +113,10 @@ def test_reconciliation_detects_financial_mismatch(
     assert result["checks"]["financial_total"] is False
 
 
-def test_reconciliation_rejects_empty_silver(
-    tmp_path, monkeypatch
-):
+def test_reconciliation_rejects_empty_silver(tmp_path, monkeypatch):
     prepare_datasets(tmp_path, monkeypatch)
 
-    silver_path = (
-        tmp_path / "silver" / "psc_eb_silver.csv"
-    )
+    silver_path = tmp_path / "silver" / "psc_eb_silver.csv"
 
     create_csv(
         silver_path,

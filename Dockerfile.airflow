@@ -1,0 +1,11 @@
+FROM apache/airflow:slim-3.4.0-python3.14
+
+USER airflow
+WORKDIR /opt/airflow/project
+
+COPY --chown=airflow:root pyproject.toml ./
+COPY --chown=airflow:root src ./src
+COPY --chown=airflow:root scripts ./scripts
+COPY --chown=airflow:root tests ./tests
+
+RUN pip install --no-cache-dir ".[dev]"

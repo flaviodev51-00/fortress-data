@@ -1,4 +1,3 @@
-
 import csv
 from decimal import Decimal
 
@@ -61,9 +60,7 @@ def test_silver_identifies_exact_duplicates(monkeypatch, tmp_path):
 
     psc_eb_silver.run_silver_pipeline()
 
-    with (tmp_path / "psc_eb_silver.csv").open(
-        encoding="utf-8", newline=""
-    ) as file:
+    with (tmp_path / "psc_eb_silver.csv").open(encoding="utf-8", newline="") as file:
         result = list(csv.DictReader(file))
 
     assert len(result) == 3
@@ -82,9 +79,7 @@ def test_silver_preserves_source_row_numbers(monkeypatch, tmp_path):
 
     psc_eb_silver.run_silver_pipeline()
 
-    with (tmp_path / "psc_eb_silver.csv").open(
-        encoding="utf-8", newline=""
-    ) as file:
+    with (tmp_path / "psc_eb_silver.csv").open(encoding="utf-8", newline="") as file:
         result = list(csv.DictReader(file))
 
     assert result[0]["source_row_number"] == "2"

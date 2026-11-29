@@ -1,4 +1,3 @@
-
 """Data reconciliation and integrity checks for FORTRESS AI."""
 
 import csv
@@ -45,28 +44,15 @@ def reconcile() -> dict:
         raise ReconciliationError("Silver dataset is empty.")
 
     financial_total = decimal_total(silver, "total_value")
-    personnel_total = sum(
-        int(record["personnel_count"]) for record in silver
-    )
+    personnel_total = sum(int(record["personnel_count"]) for record in silver)
 
     checks = {
-        "silver_record_count": (
-            len(silver) == quality["silver_records"]
-        ),
-        "bronze_silver_preservation": (
-            quality["source_records"] == len(silver)
-        ),
-        "financial_total": (
-            financial_total == Decimal(summary["financial_total"])
-        ),
-        "personnel_total": (
-            personnel_total == summary["total_personnel"]
-        ),
+        "silver_record_count": (len(silver) == quality["silver_records"]),
+        "bronze_silver_preservation": (quality["source_records"] == len(silver)),
+        "financial_total": (financial_total == Decimal(summary["financial_total"])),
+        "personnel_total": (personnel_total == summary["total_personnel"]),
         "duplicate_count": (
-            sum(
-                record["is_exact_duplicate"] == "True"
-                for record in silver
-            )
+            sum(record["is_exact_duplicate"] == "True" for record in silver)
             == summary["duplicate_records_included"]
         ),
     }
@@ -79,13 +65,11 @@ def reconcile() -> dict:
         records = read_csv(GOLD_DIR / filename)
 
         checks[f"{filename}_financial_total"] = (
-            decimal_total(records, "financial_total")
-            == financial_total
+            decimal_total(records, "financial_total") == financial_total
         )
 
         checks[f"{filename}_personnel_total"] = (
-            sum(int(record["personnel_total"]) for record in records)
-            == personnel_total
+            sum(int(record["personnel_total"]) for record in records) == personnel_total
         )
 
     passed = sum(checks.values())

@@ -1,86 +1,83 @@
-# FORTRESS AI
+# FORTRESS DATA
 
-**An AI-powered platform for public defense logistics, administrative data intelligence, and procurement analytics.**
+**A Data Engineering and Applied AI platform for public defense logistics, administrative data, and procurement intelligence.**
 
 <p align="center">
-  <strong>Data Engineering · Applied AI · RAG · AI Agents · Analytics</strong>
+  <strong>Python · PostgreSQL · Apache Airflow · Docker · Data Quality · Applied AI</strong>
 </p>
 
 ---
 
 ## Overview
 
-FORTRESS AI is an engineering project designed to transform public and clearly identified synthetic datasets into reliable intelligence products.
+FORTRESS DATA is an engineering portfolio project focused on transforming public and clearly identified synthetic datasets into reliable, traceable analytical assets.
 
-The platform aims to combine data engineering, analytical processing, retrieval-augmented generation (RAG), and AI agents to support evidence-based analysis of logistics, administrative processes, and public procurement information.
+The platform combines modular data pipelines, database integration, workflow orchestration, data quality controls, and initial AI agent components.
 
 The project uses public information and synthetic datasets only. It does not process classified, operationally sensitive, or restricted military information.
 
-## Project Goals
+## Core Capabilities
 
-- Build reliable and reproducible data pipelines.
-- Integrate structured datasets and public documents.
-- Provide analytical insights through APIs.
-- Enable document retrieval and grounded AI responses.
-- Develop specialized AI agents with controlled tool access.
-- Evaluate AI output quality, traceability, and reliability.
+- Modular Python data engineering architecture.
+- Bronze, Silver, and Gold data processing layers.
+- PSC-EB dataset ingestion and transformation.
+- Data validation, duplicate identification, and reconciliation.
+- PostgreSQL persistence and database migrations.
+- Source dataset versioning and SHA-256 fingerprinting.
+- Apache Airflow workflow orchestration.
+- Docker-based local development infrastructure.
+- Initial AI agents and controlled tool components.
+- Logging, metrics, and automated quality checks.
 
 ## Architecture
 
-The platform follows a modular architecture with separated responsibilities.
-
 ```text
-FORTRESS AI
+FORTRESS DATA
 │
 ├── Data Engineering
 │   ├── Ingestion
+│   ├── Bronze / Silver / Gold
 │   ├── Validation
-│   └── Bronze / Silver / Gold
+│   └── Reconciliation
 │
-├── Domain
-│   ├── Logistics
-│   ├── Documents
-│   └── Maintenance
+├── Orchestration
+│   └── Apache Airflow DAG
 │
 ├── Application
-│   ├── Use Cases
-│   └── Interfaces
+│   └── Analytics Use Cases
 │
 ├── AI
-│   ├── RAG
 │   ├── Agents
-│   ├── Prompts
-│   └── Evaluation
+│   ├── Intent Routing
+│   └── Tools
 │
 └── Infrastructure
-    ├── Database
-    ├── LLM Integration
+    ├── PostgreSQL
+    ├── Docker
     ├── Repositories
     └── Observability
-```
-
 ## Data Engineering Pipeline
 
 The initial implemented pipeline processes the PSC-EB dataset.
 
 | Layer | Responsibility |
 |---|---|
-| Bronze | Original source data |
+| Bronze | Source data ingestion and preservation |
 | Silver | Standardization, validation, and duplicate identification |
 | Gold | Aggregated analytical datasets |
 
-### Implemented capabilities
+### Implemented processing
 
 - Brazilian CSV parsing (`cp1252`, semicolon delimiter).
 - Brazilian financial value parsing using Python `Decimal`.
 - Source schema validation.
-- Preservation of original workload values.
+- Preservation of original source records.
 - Exact duplicate identification without automatic deletion.
 - Aggregations by year, state, and military organization.
-- Data quality reports.
-- Financial and record-count reconciliation.
+- Data quality reports and reconciliation.
+- PostgreSQL loading and source version metadata.
 
-### Initial processing results
+### Dataset processing results
 
 | Metric | Result |
 |---|---:|
@@ -95,123 +92,77 @@ The initial implemented pipeline processes the PSC-EB dataset.
 
 **Data interpretation:** The financial figure is the sum of the source dataset's published `Valor total` field. It is not an audited expenditure or confirmed executed budget. Duplicate records are preserved and flagged.
 
-The source dataset and processed outputs are currently maintained locally and excluded from Git until source provenance and redistribution conditions are verified.
+The source dataset and processed outputs are maintained locally and excluded from Git while source provenance and redistribution conditions remain under review.
+
+## Database and Source Versioning
+
+The project uses PostgreSQL for persistent analytical data.
+
+Implemented database capabilities include:
+
+- Database connection management.
+- Schema migrations.
+- PSC-EB analytical data persistence.
+- Database reconciliation.
+- Source version metadata.
+- SHA-256 source fingerprinting.
+- Idempotent loading checks.
+
+## Workflow Orchestration
+
+Apache Airflow orchestrates the local data pipeline through the `fortress_data_pipeline` DAG.
+
+The workflow includes six tasks:
+
+1. `validate_bronze`
+2. `transform_silver`
+3. `build_gold_files`
+4. `load_silver_database`
+5. `load_gold_database`
+6. `quality_gate`
+
+The quality gate runs Python compilation checks, automated tests, Ruff, and source version comparison.
+
+A complete local DAG execution has been validated successfully.
+
+**Development note:** Airflow currently uses SQLite for its metadata database in the local environment. This is a development configuration, not a production deployment architecture.
 
 ## Technology Stack
 
 | Area | Technologies |
 |---|---|
 | Language | Python 3.14 |
+| Database | PostgreSQL 17 |
+| Orchestration | Apache Airflow 3.4 |
+| Infrastructure | Docker, Docker Compose |
+| Data Processing | Python CSV, Decimal |
 | Testing | Pytest |
 | Code Quality | Ruff |
 | Packaging | Setuptools |
 | CI | GitHub Actions |
-| Data Processing | Python CSV, Decimal |
-| Future API | FastAPI |
-| Future AI | RAG, LLMs, AI Agents |
-| Future Infrastructure | PostgreSQL, Docker |
+| AI Components | Python-based agents and tools |
 
 ## Quality and Testing
 
-The project currently includes automated unit tests for:
+The project includes automated tests covering:
 
-- Inventory domain rules.
-- Package configuration.
-- PSC-EB data ingestion.
-- Silver processing.
+- Domain and application rules.
+- PSC-EB ingestion and Silver processing.
 - Gold aggregation.
 - Data reconciliation.
+- Database connectivity.
+- AI intent routing and agent components.
+- Observability components.
+- Analytical use cases and tools.
+- Source version comparison.
 
-Latest local validation:
+### Latest local validation
 
-- **24 automated tests passed.**
+- **91 automated tests passed.**
 - **Ruff checks passed.**
-- **11 reconciliation checks passed.**
+- **Airflow DAG execution completed successfully.**
+- **PostgreSQL reconciliation checks passed.**
 
 GitHub Actions is configured to run Ruff and Pytest on pushes and pull requests targeting `main` or `master`.
 
-## Repository Structure
-
-```text
-.
-├── .github/
-│   └── workflows/
-│       └── tests.yml
-├── src/
-│   └── fortress/
-│       ├── ai/
-│       ├── application/
-│       ├── data/
-│       ├── domain/
-│       ├── infrastructure/
-│       └── quality/
-├── tests/
-│   └── unit/
-├── datasets/          # Local data, excluded from Git
-├── .env.example
-├── .gitignore
-├── pyproject.toml
-└── README.md
-```
-
-## Local Development
-
-### Requirements
-
-- Python 3.14+
-- Git
-
-### Setup
-
-```bash
-git clone <YOUR_REPOSITORY_URL>
-cd fortress-ai
-
-python -m venv .venv
-source .venv/bin/activate
-
-python -m pip install --upgrade pip
-pip install -e ".[dev]"
-```
-
-### Run quality checks
-
-```bash
-ruff check src tests
-pytest -v
-```
-
-## Roadmap
-
-- [x] Initial modular project structure
-- [x] PSC-EB ingestion pipeline
-- [x] Bronze, Silver, and Gold processing
-- [x] Duplicate identification and preservation
-- [x] Data reconciliation
-- [x] Unit testing foundation
-- [x] GitHub Actions CI configuration
-- [ ] Document source provenance and data licensing
-- [ ] PostgreSQL integration
-- [ ] Analytical API with FastAPI
-- [ ] Document ingestion and processing
-- [ ] Retrieval-Augmented Generation (RAG)
-- [ ] Vector search and hybrid retrieval
-- [ ] Specialized AI agents
-- [ ] AI evaluation framework
-- [ ] Observability and deployment
-
-## Engineering Principles
-
-- Reproducibility
-- Data lineage and traceability
-- Explicit data quality rules
-- Test-driven validation
-- Secure configuration management
-- Modular architecture
-- Grounded and evaluable AI outputs
-
-## Project Status
-
-**Current phase:** Data Engineering Foundation.
-
-FORTRESS AI is an evolving engineering portfolio project. Components marked as future work are architectural plans, not completed production capabilities.
+These results represent local development validation, not production certification.

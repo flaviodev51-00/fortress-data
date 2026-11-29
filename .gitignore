@@ -24,12 +24,26 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Logs
+# Logs and runtime data
 *.log
+logs/
+airflow-data/
+
+# Local datasets
+datasets/
 
 # Build artifacts
 build/
 dist/
 
-# Local datasets and generated data
-datasets/
+# Backup files
+*.bak
+*.backup
+*.old
+*.pre-atomic-backup
+*.lineage-backup
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db

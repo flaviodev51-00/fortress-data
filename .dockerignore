@@ -1,0 +1,13 @@
+.git
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.bak
+*.backup
+*.lineage-backup
+*.pre-atomic-backup
+datasets
+logs
+airflow-data
+.env

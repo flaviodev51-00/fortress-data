@@ -1,0 +1,44 @@
+services:
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+
+    image: fortress-data-airflow:3.4.0
+    container_name: fortress-data-airflow
+    restart: unless-stopped
+
+    user: "${AIRFLOW_UID:-50000}:0"
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    environment:
+      AIRFLOW_HOME: /opt/airflow/airflow_home
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      AIRFLOW__CORE__PARALLELISM: "1"
+      AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: "1"
+      AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: "1"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow_home/airflow.db
+      FORTRESS_PROJECT_ROOT: /opt/airflow/project
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@database:5432/${POSTGRES_DB}
+      APP_NAME: FORTRESS DATA
+      APP_ENV: development
+      LOG_LEVEL: INFO
+
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./datasets:/opt/airflow/project/datasets
+      - ./logs:/opt/airflow/logs
+      - ./airflow-data:/opt/airflow/airflow_home
+
+    ports:
+      - "127.0.0.1:8081:8080"
+
+    mem_limit: 900m
+    cpus: 1.0
+
+    command: airflow standalone
